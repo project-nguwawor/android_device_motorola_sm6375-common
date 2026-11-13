@@ -22,6 +22,7 @@ $(call inherit-product, hardware/qcom-caf/common/common.mk)
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
+    CarrierConfigResCommon \
     FrameworksResCommon \
     FrameworksResProduct \
     FrameworksResTarget \
