@@ -1,0 +1,26 @@
+[
+  {
+    "repository": "android_kernel_motorola_sm6375",
+    "target_path": "kernel/motorola/sm6375",
+    "remote": "project-nguwawor",
+    "branch": "lineage-23.2"
+  },
+  {
+    "repository": "android_hardware_motorola",
+    "target_path": "hardware/motorola",
+    "remote": "lineageos",
+    "branch": "lineage-24.0"
+  },
+  {
+    "repository": "android_packages_apps_LunarisDolby"
+    "target_path": "packages/apps/LunarisDolby",
+    "remote": "project-nguwawor",
+    "branch": "17.0"
+   },
+  {
+    "repository": "vendor_motorola_motocamera"
+    "target_path": "vendor/motorola/motocamera",
+    "remote": "project-nguwawor",
+    "branch": "lineage-24.0"
+   },
+]
