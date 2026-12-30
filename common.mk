@@ -91,8 +91,14 @@ PRODUCT_PACKAGES += \
     libvolumelistener \
     sound_trigger.primary.holi
 
+ifeq ($(DEVICE_WITH_DOLBY),true)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
+    $(LOCAL_PATH)/DolbyAtmos/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
+else
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/audio/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml
+endif
+PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     $(LOCAL_PATH)/audio/audio_policy_configuration_offload_disabled.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration_offload_disabled.xml \
     $(LOCAL_PATH)/audio/sound_trigger_mixer_paths.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sound_trigger_mixer_paths.xml \
@@ -134,9 +140,15 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.display.composer-service \
     vendor.qti.hardware.memtrack-service
 
+ifeq ($(DEVICE_WITH_DOLBY),true)
+ifeq ($(wildcard packages/apps/LunarisDolby/Android.bp),)
+$(error DEVICE_WITH_DOLBY is true, but packages/apps/LunarisDolby is missing! Clone packages/apps/LunarisDolby first.)
+endif
+$(warning Using Dolby Atmos!)
 # Dolby
 PRODUCT_PACKAGES += \
     LunarisDolby
+endif
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -205,13 +217,20 @@ $(call soong_config_set_bool,livedisplay_sysfs,enable_se,true)
 PRODUCT_PACKAGES += \
     vendor.lineage.health-service.default
 
+ifeq ($(DEVICE_WITH_DOLBY),true)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/DolbyAtmos/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
+else
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml
+endif
+
 # Media
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/media/blair/media_codecs_performance_blair.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance_blair.xml \
     $(LOCAL_PATH)/media/blair/media_profiles_blair.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_blair.xml \
     $(LOCAL_PATH)/media/holi/media_codecs_performance_holi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance_holi.xml \
     $(LOCAL_PATH)/media/holi/media_profiles_holi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_holi.xml \
-    $(LOCAL_PATH)/media/media_codecs_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2.xml \
     $(LOCAL_PATH)/media/media_codecs_performance_c2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_performance_c2.xml
 
 $(call soong_config_set_bool,stagefright,target_disable_thumbnail_block_model,true)
